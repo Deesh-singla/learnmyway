@@ -1,1 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="utf-8">
+    <title>LearnMyWay AI</title>
+    <meta name="claude:search"
+        content="LearnMyWay AI is a study app for Class 9 to 12 students. Type any topic, pick story, real-life example, visual or quiz learning, then take personalised quizzes. A dashboard tracks progress and weak topics, wrong answers are re-explained a different way, and it works in English, Hindi and Punjabi.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <style>
+        :root {
+            --bg: #f4f1ff;
+            --card: #fff;
+            --ink: #1f1b3a;
+            --mut: #665f8f;
+            --p: #6c4cf1;
+            --p2: #ff5fa2;
+            --ok: #12a36a;
+            --bad: #e5484d;
+            --bd: #e3ddfb;
+            --soft: #efeaff;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #15122b;
+                --card: #1f1b3d;
+                --ink: #f1eeff;
+                --mut: #a8a2d3;
+                --bd: #34305e;
+                --soft: #2a2650;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #15122b;
+            --card: #1f1b3d;
+            --ink: #f1eeff;
+            --mut: #a8a2d3;
+            --bd: #34305e;
+            --soft: #2a2650;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif;
+            padding-bottom: 84px
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 10
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+            max-width: 1000px;
+            margin: auto
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.25rem;
+            background: linear-gradient(90deg, var(--p), var(--p2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        select,
+        input {
+            font: inherit;
+            color: var(--ink);
+            background: var(--card);
+            border: 2px solid var(--bd);
+            border-radius: 12px;
+            padding: 10px 12px
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--p)
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            background: var(--card);
+            border-top: 1px solid var(--bd);
+            padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+            z-index: 5
+        }
+
+        nav button {
+            flex: 1;
+            background: none;
+            border: 0;
+            color: var(--mut);
+            font: 600 .8rem inherit;
+            font-family: inherit;
+            padding: 6px;
+            border-radius: 12px;
+            cursor: pointer
+        }
+
+        nav button b {
+            display: block;
+            font-size: 1.3rem
+        }
+
+        nav button.on {
+            color: var(--p);
+            background: var(--soft)
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 0 16px 24px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--p), var(--p2));
+            color: #fff;
+            border-radius: 22px;
+            padding: 24px;
+            margin-bottom: 16px
+        }
+
+        .hero h1 {
+            margin: 0 0 6px;
+            font-size: 1.6rem
+        }
+
+        .hero p {
+            margin: 0;
+            opacity: .92
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 14px
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 1.2rem
+        }
+
+        h3 {
+            margin: 0 0 6px
+        }
+
+        .grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr))
+        }
+
+        .m {
+            border: 2px solid var(--bd);
+            border-radius: 16px;
+            padding: 14px;
+            background: var(--card);
+            cursor: pointer;
+            text-align: left;
+            color: var(--ink);
+            font: inherit
+        }
+
+        .m b {
+            display: block;
+            font-size: 1.6rem
+        }
+
+        .m.on {
+            border-color: var(--p);
+            background: var(--soft);
+            box-shadow: 0 0 0 3px #6c4cf133
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0
+        }
+
+        .chip {
+            border: 2px solid var(--bd);
+            background: var(--card);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font: inherit
+        }
+
+        .chip.on {
+            background: var(--p);
+            border-color: var(--p);
+            color: #fff
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--p), var(--p2));
+            color: #fff;
+            border: 0;
+            border-radius: 14px;
+            padding: 12px 22px;
+            font: 700 1rem inherit;
+            font-family: inherit;
+            cursor: pointer
+        }
+
+        .btn.alt {
+            background: var(--soft);
+            color: var(--p)
+        }
+
+        .btn:disabled {
+            opacity: .5
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .row input {
+            flex: 1;
+            min-width: 200px
+        }
+
+        .flow {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))
+        }
+
+        .node {
+            background: var(--soft);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            position: relative
+        }
+
+        .node .e {
+            font-size: 2rem
+        }
+
+        .node small {
+            color: var(--mut);
+            display: block
+        }
+
+        .node .n {
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            background: var(--p);
+            color: #fff;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: .75rem;
+            line-height: 22px
+        }
+
+        .opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px 14px;
+            border: 2px solid var(--bd);
+            border-radius: 14px;
+            background: var(--card);
+            color: var(--ink);
+            font: inherit;
+            cursor: pointer
+        }
+
+        .opt:hover:not(:disabled) {
+            border-color: var(--p)
+        }
+
+        .opt.ok {
+            border-color: var(--ok);
+            background: #12a36a22
+        }
+
+        .opt.bad {
+            border-color: var(--bad);
+            background: #e5484d22
+        }
+
+        .note {
+            border-left: 5px solid var(--p2);
+            background: var(--soft);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-top: 10px;
+            white-space: pre-wrap
+        }
+
+        .stats {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))
+        }
+
+        .stat {
+            border-radius: 16px;
+            padding: 14px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--p), #8b6dff)
+        }
+
+        .stat:nth-child(2) {
+            background: linear-gradient(135deg, #12a36a, #46d39a)
+        }
+
+        .stat:nth-child(3) {
+            background: linear-gradient(135deg, #ff8a3d, #ffbb4d)
+        }
+
+        .stat:nth-child(4) {
+            background: linear-gradient(135deg, var(--p2), #ff8fc0)
+        }
+
+        .stat b {
+            font-size: 1.8rem;
+            display: block
+        }
+
+        .bar {
+            height: 10px;
+            border-radius: 9px;
+            background: var(--soft);
+            overflow: hidden;
+            margin: 4px 0 12px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            border-radius: 9px
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--soft);
+            color: var(--p);
+            border-radius: 8px;
+            padding: 2px 10px;
+            font-size: .85rem;
+            font-weight: 600
+        }
+
+        .spin {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid var(--bd);
+            border-top-color: var(--p);
+            border-radius: 50%;
+            animation: s 1s linear infinite;
+            vertical-align: -3px;
+            margin-right: 8px
+        }
+
+        @keyframes s {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .mut {
+            color: var(--mut)
+        }
+
+        @media(min-width:760px) {
+            body {
+                padding-bottom: 24px
+            }
+
+            nav {
+                position: static;
+                border: 0;
+                background: none;
+                max-width: 1000px;
+                margin: 0 auto 12px;
+                padding: 0 16px;
+                gap: 8px
+            }
+
+            nav button {
+                flex: none;
+                padding: 8px 18px;
+                background: var(--card);
+                border: 1px solid var(--bd)
+            }
+
+            nav button b {
+                display: inline;
+                font-size: 1rem;
+                margin-right: 6px
+            }
+
+            nav button.on {
+                background: var(--p);
+                color: #fff
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">🎓 LearnMyWay AI</div>
+        <select id="lang" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+        </select>
+    </header>
+    <nav id="nav"></nav>
+    <main id="v"></main>
+    <script>
+        const T = {
+            en: { nav: ["Learn", "Dashboard", "My Quiz"], hero: "Learn any topic your way", sub: "Type a topic, pick how you like to learn, and test yourself.", topic: "Type any topic, e.g. Photosynthesis", cls: "Class", how: "How do you want to learn?", go: "Start learning", m: ["Story", "Real-life", "Visual", "Quiz"], md: ["Learn through a story", "Everyday examples", "Step-by-step picture", "Test first, learn as you go"], tq: "Take the quiz", other: "Try another method", ok: "Correct! 🎉", no: "Not quite. Let's look at it differently…", next: "Next", fin: "Quiz finished", score: "Score", key: "Key points", topics: "Topics studied", ans: "Answered", acc: "Accuracy", weak: "Weak spots", wk: "Weak topics to practise", nowk: "No weak spots yet. Keep learning!", prog: "Topic progress", act: "Recent activity", prac: "Practise", reset: "Reset progress", load: "Preparing your lesson…", err: "The AI helper isn't available right now. Open this page in Claude, allow the helper, and try again.", pq: "Personalised quiz", pqd: "Questions picked from your weak topics.", none: "Study a topic first so we can personalise your quiz.", sug: "Try:", back: "Back to dashboard", q: "Question", ph: "Or type a chapter name, e.g. Life Processes", subjL: "Subject", chapL: "Chapter", diff: "Question difficulty", dl: ["Easy", "Medium", "Hard"], sl: ["Maths", "Physics", "Chemistry", "Biology", "Social Science", "English", "Computer Science"], loadch: "Loading chapters…", showch: "📚 Show chapters", topics: "Chapters studied", wk: "Weak chapters to practise", prog: "Chapter progress" },
+            hi: { nav: ["सीखें", "डैशबोर्ड", "मेरी क्विज़"], hero: "कोई भी टॉपिक अपने तरीके से सीखें", sub: "टॉपिक लिखें, सीखने का तरीका चुनें और खुद को परखें।", topic: "कोई भी टॉपिक लिखें, जैसे प्रकाश संश्लेषण", cls: "कक्षा", how: "आप कैसे सीखना चाहते हैं?", go: "सीखना शुरू करें", m: ["कहानी", "असली उदाहरण", "चित्र", "क्विज़"], md: ["कहानी से सीखें", "रोज़मर्रा के उदाहरण", "चरण-दर-चरण चित्र", "पहले परखें, फिर सीखें"], tq: "क्विज़ दें", other: "दूसरा तरीका आज़माएँ", ok: "सही! 🎉", no: "बिल्कुल नहीं। चलिए इसे दूसरे तरीके से समझते हैं…", next: "अगला", fin: "क्विज़ पूरी हुई", score: "स्कोर", key: "मुख्य बातें", topics: "पढ़े गए टॉपिक", ans: "उत्तर दिए", acc: "सटीकता", weak: "कमज़ोर विषय", wk: "अभ्यास के लिए कमज़ोर टॉपिक", nowk: "अभी कोई कमज़ोर टॉपिक नहीं। सीखते रहें!", prog: "टॉपिक प्रगति", act: "हाल की गतिविधि", prac: "अभ्यास", reset: "प्रगति रीसेट करें", load: "आपका पाठ तैयार हो रहा है…", err: "AI सहायक अभी उपलब्ध नहीं है। इस पेज को Claude में खोलें, सहायक को अनुमति दें और दोबारा कोशिश करें।", pq: "व्यक्तिगत क्विज़", pqd: "आपके कमज़ोर टॉपिक से चुने सवाल।", none: "पहले कोई टॉपिक पढ़ें ताकि क्विज़ आपके लिए बनाई जा सके।", sug: "आज़माएँ:", back: "डैशबोर्ड पर वापस", q: "प्रश्न", ph: "या अध्याय का नाम लिखें, जैसे जीवन प्रक्रियाएँ", subjL: "विषय", chapL: "अध्याय", diff: "प्रश्नों का स्तर", dl: ["आसान", "मध्यम", "कठिन"], sl: ["गणित", "भौतिकी", "रसायन", "जीव विज्ञान", "सामाजिक विज्ञान", "अंग्रेज़ी", "कंप्यूटर विज्ञान"], loadch: "अध्याय लोड हो रहे हैं…", showch: "📚 अध्याय दिखाएँ", topics: "पढ़े गए अध्याय", wk: "अभ्यास के लिए कमज़ोर अध्याय", prog: "अध्याय प्रगति" },
+            pa: { nav: ["ਸਿੱਖੋ", "ਡੈਸ਼ਬੋਰਡ", "ਮੇਰਾ ਕਵਿਜ਼"], hero: "ਕੋਈ ਵੀ ਵਿਸ਼ਾ ਆਪਣੇ ਤਰੀਕੇ ਨਾਲ ਸਿੱਖੋ", sub: "ਵਿਸ਼ਾ ਲਿਖੋ, ਸਿੱਖਣ ਦਾ ਤਰੀਕਾ ਚੁਣੋ ਅਤੇ ਆਪਣੇ ਆਪ ਨੂੰ ਪਰਖੋ।", topic: "ਕੋਈ ਵੀ ਵਿਸ਼ਾ ਲਿਖੋ, ਜਿਵੇਂ ਪ੍ਰਕਾਸ਼ ਸੰਸ਼ਲੇਸ਼ਣ", cls: "ਜਮਾਤ", how: "ਤੁਸੀਂ ਕਿਵੇਂ ਸਿੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?", go: "ਸਿੱਖਣਾ ਸ਼ੁਰੂ ਕਰੋ", m: ["ਕਹਾਣੀ", "ਅਸਲ ਉਦਾਹਰਣਾਂ", "ਚਿੱਤਰ", "ਕਵਿਜ਼"], md: ["ਕਹਾਣੀ ਰਾਹੀਂ ਸਿੱਖੋ", "ਰੋਜ਼ਾਨਾ ਉਦਾਹਰਣਾਂ", "ਕਦਮ-ਦਰ-ਕਦਮ ਚਿੱਤਰ", "ਪਹਿਲਾਂ ਪਰਖੋ, ਫਿਰ ਸਿੱਖੋ"], tq: "ਕਵਿਜ਼ ਦਿਓ", other: "ਹੋਰ ਤਰੀਕਾ ਅਜ਼ਮਾਓ", ok: "ਸਹੀ! 🎉", no: "ਬਿਲਕੁਲ ਨਹੀਂ। ਆਓ ਇਸਨੂੰ ਦੂਜੇ ਤਰੀਕੇ ਨਾਲ ਸਮਝੀਏ…", next: "ਅੱਗੇ", fin: "ਕਵਿਜ਼ ਪੂਰਾ", score: "ਸਕੋਰ", key: "ਮੁੱਖ ਗੱਲਾਂ", topics: "ਪੜ੍ਹੇ ਵਿਸ਼ੇ", ans: "ਜਵਾਬ ਦਿੱਤੇ", acc: "ਸ਼ੁੱਧਤਾ", weak: "ਕਮਜ਼ੋਰ ਵਿਸ਼ੇ", wk: "ਅਭਿਆਸ ਲਈ ਕਮਜ਼ੋਰ ਵਿਸ਼ੇ", nowk: "ਹਾਲੇ ਕੋਈ ਕਮਜ਼ੋਰ ਵਿਸ਼ਾ ਨਹੀਂ। ਸਿੱਖਦੇ ਰਹੋ!", prog: "ਵਿਸ਼ਾ ਤਰੱਕੀ", act: "ਹਾਲੀਆ ਸਰਗਰਮੀ", prac: "ਅਭਿਆਸ", reset: "ਤਰੱਕੀ ਰੀਸੈੱਟ ਕਰੋ", load: "ਤੁਹਾਡਾ ਪਾਠ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…", err: "AI ਸਹਾਇਕ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸ ਪੰਨੇ ਨੂੰ Claude ਵਿੱਚ ਖੋਲ੍ਹੋ, ਸਹਾਇਕ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", pq: "ਨਿੱਜੀ ਕਵਿਜ਼", pqd: "ਤੁਹਾਡੇ ਕਮਜ਼ੋਰ ਵਿਸ਼ਿਆਂ ਵਿੱਚੋਂ ਚੁਣੇ ਸਵਾਲ।", none: "ਪਹਿਲਾਂ ਕੋਈ ਵਿਸ਼ਾ ਪੜ੍ਹੋ ਤਾਂ ਜੋ ਕਵਿਜ਼ ਤੁਹਾਡੇ ਲਈ ਬਣ ਸਕੇ।", sug: "ਅਜ਼ਮਾਓ:", back: "ਡੈਸ਼ਬੋਰਡ ਤੇ ਵਾਪਸ", q: "ਸਵਾਲ", ph: "ਜਾਂ ਅਧਿਆਇ ਦਾ ਨਾਮ ਲਿਖੋ, ਜਿਵੇਂ ਜੀਵਨ ਕਿਰਿਆਵਾਂ", subjL: "ਵਿਸ਼ਾ", chapL: "ਅਧਿਆਇ", diff: "ਸਵਾਲਾਂ ਦਾ ਪੱਧਰ", dl: ["ਆਸਾਨ", "ਦਰਮਿਆਨਾ", "ਔਖਾ"], sl: ["ਗਣਿਤ", "ਭੌਤਿਕ ਵਿਗਿਆਨ", "ਰਸਾਇਣ ਵਿਗਿਆਨ", "ਜੀਵ ਵਿਗਿਆਨ", "ਸਮਾਜਿਕ ਵਿਗਿਆਨ", "ਅੰਗਰੇਜ਼ੀ", "ਕੰਪਿਊਟਰ ਵਿਗਿਆਨ"], loadch: "ਅਧਿਆਇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…", showch: "📚 ਅਧਿਆਇ ਦਿਖਾਓ", topics: "ਪੜ੍ਹੇ ਅਧਿਆਇ", wk: "ਅਭਿਆਸ ਲਈ ਕਮਜ਼ੋਰ ਅਧਿਆਇ", prog: "ਅਧਿਆਇ ਤਰੱਕੀ" }
+        };
+        const LN = { en: "English", hi: "Hindi (Devanagari script)", pa: "Punjabi (Gurmukhi script)" }, ME = ["story", "real", "visual", "quiz"], EM = ["📖", "🌍", "🎨", "🧩"], SB = ["Maths", "Physics", "Chemistry", "Biology", "Social Science", "English", "Computer Science"], DF = ["easy (recall and basic understanding)", "medium (application, board-exam level)", "hard (multi-step, higher-order thinking, competitive-exam level)"];
+        const MP = { story: "Teach it as a short, vivid story (150-200 words) with relatable characters, so the idea becomes memorable.", real: "Teach it with 3 real-life examples from everyday Indian student life (home, school, market, sports, phone).", visual: "Teach it visually: give a 4-6 step picture flow in nodes (each with an emoji, a short label and a one-line detail) and a 2-3 sentence intro.", quiz: "Give a very short 3-4 sentence primer, because the student will learn mainly by answering questions." };
+        const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
+        const fresh = () => ({ topics: {}, con: {}, log: [], lang: "en" });
+        let S; try { S = JSON.parse(localStorage.getItem("lmw") || "") || fresh() } catch (e) { S = fresh() }
+        S.ch = S.ch || {}; const save = () => { try { localStorage.setItem("lmw", JSON.stringify(S)) } catch (e) { } };
+        let lang = T[S.lang] ? S.lang : "en", cls = "10", meth = "story", view = "learn", topicTxt = "", qz = null, smp = null, subj = 0, dif = 1, chs = [];
+        const t = () => T[lang];
+        const API = location.protocol === "file:" ? "http://localhost:8000" : "";
+        //   try { window.claude && claude.use("sample").then(s => { smp = s }).catch(() => { }) } catch (e) { }
+        async function ai(p, json) {
+            // console.log("hello");
+            const r = await fetch(API+"/api/ai", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ prompt: p, json: !!json })
+            });
+            if (!r.ok) throw new Error("AI request failed: " + r.status);
+            const { text } = await r.json();
+            if (!json) return text;
+            // Strip any markdown fences and parse the JSON object
+            const clean = text.replace(/```json|```/g, "").trim();
+            return JSON.parse(clean.slice(clean.indexOf("{"), clean.lastIndexOf("}") + 1));
+        }
+        function lessonPrompt(topic, m) { return `You are a friendly teacher for a Class ${cls} student (Indian curriculum). Chapter (Subject › Chapter): "${topic}". ${MP[m]} Quiz difficulty: ${DF[dif]}. Write ALL text in ${LN[lang]}. Reply ONLY with JSON: {"title":string,"intro":string (paragraphs separated by \\n\\n),"points":[3-4 short strings],"nodes":[{"e":emoji,"t":label,"d":detail}] (only for visual, else []),"quiz":[exactly 4 objects {"q":question,"o":[4 options],"a":index of correct option 0-3,"c":the specific concept tested (2-4 words),"e":one-sentence explanation}]}` }
+        async function learn(topic, m) {
+            topic = topic.trim(); if (!topic) return; if (!topic.includes(" › ")) topic = SB[subj] + " › " + topic; meth = m; topicTxt = topic.split(" › ")[1]; busy();
+            try { const d = await ai(lessonPrompt(topic, m), 1); S.log.unshift({ t: topic, m, d: new Date().toLocaleDateString() }); S.log = S.log.slice(0, 30); S.topics[topic] = S.topics[topic] || { att: 0, cor: 0 }; save(); showLesson(d, topic, m) } catch (e) { fail() }
+        }
+        const busy = () => { const v = $("v"); v.replaceChildren(); const c = el("div", "card"); c.append(el("span", "spin"), t().load); v.append(c) };
+        const fail = () => { const v = $("v"); v.replaceChildren(); const c = el("div", "card", t().err); v.append(c); const b = el("button", "btn alt", t().back); b.style.marginTop = "12px"; b.onclick = () => go("learn"); c.append(document.createElement("br"), b) };
+        function showLesson(d, topic, m) {
+            const v = $("v"); v.replaceChildren(); const c = el("div", "card");
+            c.append(el("span", "tag", EM[ME.indexOf(m)] + " " + t().m[ME.indexOf(m)] + " · " + t().cls + " " + cls), el("h2", null, d.title || topic));
+            String(d.intro || "").split(/\n\n+/).forEach(p => { const e = el("p", null, p); c.append(e) });
+            if (d.nodes && d.nodes.length) { const f = el("div", "flow"); d.nodes.forEach((n, i) => { const x = el("div", "node"); x.append(el("span", "n", i + 1), el("div", "e", n.e || "✨"), el("b", null, n.t), el("small", null, n.d)); f.append(x) }); c.append(f) }
+            if (d.points && d.points.length) { c.append(el("h3", null, t().key)); const u = el("ul"); d.points.forEach(p => u.append(el("li", null, p))); c.append(u) }
+            const r = el("div", "row"); const q = el("button", "btn", t().tq); q.onclick = () => startQuiz(d.quiz || [], topic, m, d.title || topic); r.append(q); c.append(r); v.append(c);
+            const o = el("div", "card"); o.append(el("h3", null, t().other)); const ch = el("div", "chips");
+            ME.forEach((x, i) => { if (x !== m) { const b = el("button", "chip", EM[i] + " " + t().m[i]); b.onclick = () => learn(topic, x); ch.append(b) } }); o.append(ch); v.append(o); scrollTo(0, 0);
+            if (m === "quiz") startQuiz(d.quiz || [], topic, m, d.title || topic, true)
+        }
+        function startQuiz(items, topic, m, title, append) {
+            items = items.filter(x => x && x.q && Array.isArray(x.o) && x.o.length > 1); if (!items.length) return fail();
+            qz = { items, i: 0, score: 0, topic, m, title }; if (append) { const h = el("div"); h.id = "qa"; $("v").prepend(h) } renderQ(append)
+        }
+        function renderQ(inline) {
+            let host = inline ? $("qa") : $("v"); if (!inline) host.replaceChildren(); else host.replaceChildren();
+            const it = qz.items[qz.i]; const c = el("div", "card"); c.append(el("span", "tag", t().q + " " + (qz.i + 1) + "/" + qz.items.length + " · " + qz.title + " · " + t().dl[dif]), el("h3", null, it.q)); c.style.marginTop = "8px";
+            const fb = el("div"); let done = false;
+            it.o.forEach((o, i) => {
+                const b = el("button", "opt", o); b.onclick = () => {
+                    if (done) return; done = true;
+                    [...c.querySelectorAll(".opt")].forEach((x, j) => { x.disabled = true; if (j === it.a) x.classList.add("ok") });
+                    const ok = i === it.a; if (!ok) b.classList.add("bad"); record(qz.topic, it.c || qz.topic, ok); if (ok) qz.score++;
+                    fb.append(el("b", null, ok ? t().ok : t().no));
+                    if (ok && it.e) fb.append(el("div", "note", it.e));
+                    if (!ok) reexplain(it, fb);
+                    const nx = el("button", "btn", qz.i + 1 < qz.items.length ? t().next : t().fin); nx.style.marginTop = "12px"; nx.onclick = () => { qz.i++; qz.i < qz.items.length ? renderQ(inline) : finish() }; fb.append(el("div"), nx)
+                }; c.append(b)
+            });
+            c.append(fb); host.append(c); if (inline) c.scrollIntoView({ behavior: "smooth" })
+        }
+        async function reexplain(it, fb) {
+            const alt = ME[(ME.indexOf(qz.m === "quiz" ? "story" : qz.m) + 1 + Math.floor(Math.random() * 2)) % 4]; const n = el("div", "note"); n.append(el("span", "spin")); fb.append(n);
+            try { const txt = await ai(`A Class ${cls} student got this wrong. Topic: ${qz.topic}. Concept: ${it.c || ""}. Question: ${it.q}. Correct answer: ${it.o[it.a]}. They previously learned via "${qz.m}". Now explain the concept with a DIFFERENT approach: ${MP[alt === "quiz" ? "real" : alt]} Keep it under 120 words, plain text, no markdown, friendly. Write in ${LN[lang]}. Start by saying the correct answer.`); n.textContent = EM[ME.indexOf(alt === "quiz" ? "real" : alt)] + " " + txt } catch (e) { n.textContent = it.e || it.o[it.a] }
+        }
+        function record(topic, c, ok) { const a = S.topics[topic] = S.topics[topic] || { att: 0, cor: 0 }; a.att++; if (ok) a.cor++; const k = topic + "|" + c, x = S.con[k] = S.con[k] || { topic, c, att: 0, cor: 0 }; x.att++; if (ok) x.cor++; save() }
+        function finish() {
+            const v = $("v"); v.replaceChildren(); const c = el("div", "card"); const p = Math.round(100 * qz.score / qz.items.length);
+            c.append(el("h2", null, "🏁 " + t().fin), el("p", null, t().score + ": " + qz.score + "/" + qz.items.length + " (" + p + "%)"));
+            const b = el("button", "btn", t().back); b.onclick = () => go("dash"); c.append(b); v.append(c); scrollTo(0, 0)
+        }
+        const weakList = () => Object.values(S.con).filter(x => x.att > 0 && x.cor / x.att < .6).sort((a, b) => a.cor / a.att - b.cor / b.att);
+        async function personal(focus) {
+            const v = $("v"); const w = focus ? [focus] : weakList(); const tp = Object.keys(S.topics);
+            if (!w.length && !tp.length) { v.replaceChildren(); v.append(el("div", "card", t().none)); return }
+            busy(); const list = w.length ? w.slice(0, 6).map(x => x.c + " (in " + x.topic + ")").join("; ") : tp.slice(0, 4).join("; ");
+            try {
+                const d = await ai(`Create a personalised quiz for a Class ${cls} student (Indian curriculum) focusing on these weak concepts/chapters: ${list}. Difficulty: ${DF[dif]}. Write ALL text in ${LN[lang]}. Reply ONLY with JSON: {"quiz":[exactly 5 objects {"q":question,"o":[4 options],"a":index of correct option 0-3,"c":specific concept tested (2-4 words),"e":one-sentence explanation}]}`, 1);
+                startQuiz(d.quiz || [], w[0] ? w[0].topic : tp[0], "real", t().pq)
+            } catch (e) { fail() }
+        }
+        function dash() {
+            const v = $("v"); v.replaceChildren(); const tp = Object.entries(S.topics), att = tp.reduce((s, [, x]) => s + x.att, 0), cor = tp.reduce((s, [, x]) => s + x.cor, 0), wk = weakList();
+            const st = el("div", "stats");[[tp.length, t().topics], [att, t().ans], [att ? Math.round(100 * cor / att) + "%" : "–", t().acc], [wk.length, t().weak]].forEach(([n, l]) => { const s = el("div", "stat"); s.append(el("b", null, n), el("span", null, l)); st.append(s) }); v.append(st);
+            const w = el("div", "card"); w.style.marginTop = "14px"; w.append(el("h2", null, "🎯 " + t().wk));
+            if (!wk.length) w.append(el("p", "mut", t().nowk)); wk.slice(0, 6).forEach(x => { const r = el("div", "row"); r.style.marginBottom = "8px"; const l = el("div", null, x.c + " · " + x.topic + " (" + Math.round(100 * x.cor / x.att) + "%)"); l.style.flex = "1"; const b = el("button", "btn alt", t().prac); b.onclick = () => personal(x); r.append(l, b); w.append(r) }); v.append(w);
+            const p = el("div", "card"); p.append(el("h2", null, "📈 " + t().prog)); let ls = ""; tp.sort((a, b) => a[0] < b[0] ? -1 : 1).forEach(([n, x]) => { const [sb, cn] = n.includes(" › ") ? n.split(" › ") : ["", n]; if (sb !== ls) { ls = sb; if (sb) p.append(el("h3", null, "📘 " + sb)) } const pc = x.att ? Math.round(100 * x.cor / x.att) : 0; p.append(el("div", null, cn + (x.att ? " — " + pc + "%" : ""))); const b = el("div", "bar"), i = el("i"); i.style.width = (x.att ? pc : 4) + "%"; i.style.background = pc < 60 && x.att ? "var(--bad)" : "var(--ok)"; b.append(i); p.append(b) }); v.append(p);
+            if (S.log.length) { const a = el("div", "card"); a.append(el("h2", null, "🕒 " + t().act)); S.log.slice(0, 6).forEach(x => a.append(el("div", "mut", EM[ME.indexOf(x.m)] + " " + x.t + " · " + x.d))); v.append(a) }
+            const r = el("button", "btn alt", t().reset); r.onclick = () => { S = fresh(); S.lang = lang; save(); dash() }; v.append(r)
+        }
+        function diffRow() { const w = el("div"); w.append(el("h3", null, t().diff)); const c = el("div", "chips"); t().dl.forEach((x, i) => { const b = el("button", "chip" + (i === dif ? " on" : ""), ["🌱", "🔥", "🚀"][i] + " " + x); b.onclick = () => { dif = i;[...c.children].forEach((y, j) => y.classList.toggle("on", j === i)) }; c.append(b) }); w.append(c); return w }
+        function home() {
+            const v = $("v"); v.replaceChildren(); const h = el("div", "hero"); h.append(el("h1", null, t().hero), el("p", null, t().sub)); v.append(h);
+            const c = el("div", "card"), r = el("div", "row"), inp = el("input"); inp.placeholder = t().ph; inp.value = topicTxt; inp.setAttribute("aria-label", "Topic"); inp.oninput = () => topicTxt = inp.value; inp.onkeydown = e => { if (e.key === "Enter") learn(inp.value, meth) };
+            const sel = el("select");["9", "10", "11", "12"].forEach(x => { const o = el("option", null, t().cls + " " + x); o.value = x; sel.append(o) }); sel.value = cls; sel.onchange = () => cls = sel.value; r.append(inp, sel); c.append(r);
+            const sc = el("div", "chips"), cc = el("div", "chips"), key = () => lang + cls + SB[subj];
+            const paint = () => { cc.replaceChildren(); chs.forEach(x => { const b = el("button", "chip" + (x === topicTxt ? " on" : ""), x); b.onclick = () => { topicTxt = x; inp.value = x; paint() }; cc.append(b) }) };
+            const loadCh = async () => { chs = S.ch[key()] || []; if (chs.length) return paint(); cc.replaceChildren(el("span", "mut", t().loadch)); try { const d = await ai(`List the chapters of the Class ${cls} ${SB[subj]} NCERT/CBSE syllabus in order. Write chapter names in ${LN[lang]}. Reply ONLY with JSON: {"ch":[strings]}`, 1); chs = (d.ch || []).slice(0, 25); S.ch[key()] = chs; save(); paint() } catch (e) { cc.replaceChildren(el("span", "mut", t().ph)) } };
+            const first = () => { chs = S.ch[key()] || []; if (chs.length) paint(); else { const b = el("button", "chip", t().showch); b.onclick = loadCh; cc.append(b) } };
+            SB.forEach((s, i) => { const b = el("button", "chip" + (i === subj ? " on" : ""), t().sl[i]); b.onclick = () => { subj = i;[...sc.children].forEach((x, j) => x.classList.toggle("on", j === i)); loadCh() }; sc.append(b) });
+            sel.onchange = () => { cls = sel.value; loadCh() }; first();
+            c.append(el("h3", null, t().subjL), sc, el("h3", null, t().chapL), cc, diffRow());
+            c.append(el("h3", null, t().how)); const g = el("div", "grid"); ME.forEach((m, i) => { const b = el("button", "m" + (m === meth ? " on" : "")); b.append(el("b", null, EM[i]), el("strong", null, t().m[i]), el("div", "mut", t().md[i])); b.onclick = () => { meth = m;[...g.children].forEach((x, j) => x.classList.toggle("on", j === i)) }; g.append(b) }); c.append(g);
+            const go = el("button", "btn", t().go); go.style.marginTop = "14px"; go.onclick = () => learn(inp.value, meth); c.append(go); v.append(c)
+        }
+        function go(x) { view = x; nav(); x === "learn" ? home() : x === "dash" ? dash() : personalHome() }
+        function personalHome() { const v = $("v"); v.replaceChildren(); const c = el("div", "card"); c.append(el("h2", null, "✨ " + t().pq), el("p", "mut", t().pqd), diffRow()); const b = el("button", "btn", t().tq); b.onclick = () => personal(); c.append(b); v.append(c) }
+        function nav() { const n = $("nav"); n.replaceChildren();["learn", "dash", "quiz"].forEach((k, i) => { const b = el("button", view === k ? "on" : ""); b.append(el("b", null, ["🏠", "📊", "🎯"][i]), t().nav[i]); b.onclick = () => go(k); n.append(b) }) }
+        $("lang").value = lang; $("lang").onchange = e => { lang = e.target.value; S.lang = lang; save(); document.documentElement.lang = lang; go(view) };
+        go("learn");
+    </script>
+</body>
+
+</html>
