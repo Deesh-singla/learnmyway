@@ -2,6 +2,10 @@ import express from "express";
 import cors from "cors";
 import { configDotenv } from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 configDotenv();
 
@@ -52,6 +56,9 @@ async function generate(prompt, json) {
   }
   throw lastErr;
 }
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 app.post("/api/ai", async (req, res) => {
   const { prompt, json } = req.body || {};
